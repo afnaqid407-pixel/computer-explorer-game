@@ -25,9 +25,18 @@ Educational Game-Based Learning Platform for Computer Explorer.
 Progress disimpan dalam `localStorage` browser/peranti pengguna. Versi ini belum mempunyai akaun pelajar, pangkalan data awan atau leaderboard antara pengguna.
 
 
-## Upgrade: Realistic visuals & audio
-- Hardware build mission now uses real component reference photographs hosted by Wikimedia Commons.
-- Audio is generated locally in the browser using Web Audio: ambient background music and interaction, correct, incorrect and mission-complete sound effects.
-- Use the AUDIO toggle to enable sound after interacting with the page; adjust BGM and SFX volume separately.
-- An internet connection is required to load the Wikimedia Commons reference photos.
-- Image references: Wikimedia Commons files `CPU parts.jpg`, `Parts inside CPU.jpg`, `PC Komponenten.jpg`, `Motherboard, RAM and disk.jpg`, and `Computer motherboard 11.jpg`. Please retain the Wikimedia Commons attribution/license information when redistributing.
+## Upgrade: Realistic component photographs & upbeat audio
+- Hardware build challenge now shows photographs of an actual CPU, DDR4 RAM module, graphics card, SSD/storage modules and a desktop motherboard.
+- Component photographs are served directly from Wikimedia Commons and require an internet connection.
+- Background music is an upbeat electronic game loop generated in-browser with Web Audio API (no separate audio file required).
+- Click **MUSIC + SFX: OFF** once to enable sound (browser autoplay restrictions require a user gesture). BGM starts at a louder default level; the BGM and SFX sliders remain independently adjustable.
+- Existing click, correct, incorrect and mission-complete sound effects are retained.
+
+### Image credits
+- CPU / Processor: Adleraugest, [Processor.JPG](https://commons.wikimedia.org/wiki/File:Processor.JPG), CC BY-SA 4.0.
+- RAM: ElooKoN, [RAM Module (SDRAM-DDR4).jpg](https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg), CC BY-SA 4.0.
+- GPU: FreeMediaKid!, [EVGA GeForce GTX 1050 Superclocked, front.jpg](https://commons.wikimedia.org/wiki/File:EVGA_GeForce_GTX_1050_Superclocked,_front.jpg), CC BY-SA 4.0.
+- SSD / storage: IrisChronomia, [Assortment solid-state computer-storage mediums.jpg](https://commons.wikimedia.org/wiki/File:Assortment_solid-state_computer-storage_mediums.jpg), CC BY-SA 4.0.
+- Motherboard: Kurt Kaiser, [Computer motherboard 11.jpg](https://commons.wikimedia.org/wiki/File:Computer_motherboard_11.jpg), CC0 1.0.
+
+Images are used as reference photographs; please retain these credits and license links when redistributing.
