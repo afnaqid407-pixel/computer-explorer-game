@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Computer Explorer — The Learning Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Computer Explorer Home">
+      <div class="brand-mark">CE<span>+</span></div>
+      <div><strong>COMPUTER<span>EXPLORER</span></strong><small>THE LEARNING SIMULATOR</small></div>
+    </a>
+    <nav class="topnav"><a class="active" href="#dashboard">Dashboard</a><a href="#missions">Missions</a><a href="#profile">My Progress</a></nav>
+    <div class="player-chip"><div class="avatar">R</div><div><b>Explorer</b><small>CADET LEVEL</small></div><span class="online-dot"></span></div>
+  </header>
+
+  <main>
+    <section id="dashboard" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> INTERACTIVE LEARNING ENVIRONMENT</div>
+        <h1>EXPLORE. <em>LEARN.</em><br>MASTER COMPUTERS.</h1>
+        <p>Masuki dunia teknologi komputer. Selesaikan misi, kenali komponen dan buktikan kemahiran anda untuk menjadi Computer Expert.</p>
+        <div class="hero-actions"><button class="btn btn-primary" id="continueBtn">▶ &nbsp; CONTINUE MISSION</button><button class="btn btn-ghost" id="howBtn">HOW TO PLAY <span>↗</span></button></div>
+        <div class="hero-stats"><div><b id="heroXp">0</b><small>TOTAL XP</small></div><div><b id="heroDone">0/5</b><small>MODULES CLEARED</small></div><div><b id="heroRank">CADET</b><small>CURRENT RANK</small></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="pc-render">
+          <div class="pc-case"><div class="case-glass"><div class="fan fan-one"></div><div class="fan fan-two"></div><div class="fan fan-three"></div><div class="gpu"></div><div class="ram-stick"></div><div class="motherboard"></div></div><div class="case-front"><i></i><i></i><i></i></div></div>
+          <div class="floating-tag tag-cpu"><span>◈</span> PROCESSOR <b>ONLINE</b></div><div class="floating-tag tag-gpu"><span>▰</span> GRAPHICS UNIT <b>READY</b></div>
+          <div class="visual-caption">SYSTEM STATUS <strong><span class="green-dot"></span> OPERATIONAL</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-heading" id="missions"><div><div class="eyebrow">YOUR TRAINING PROGRAM</div><h2>MISSION <em>SELECT</em></h2><p>Pilih modul untuk memulakan latihan anda.</p></div><div class="section-side"><span class="tiny-square"></span> 5 TRAINING MODULES</div></section>
+    <section class="module-grid" id="moduleGrid">
+      <article class="module-card featured" data-module="hardware"><div class="card-top"><span class="module-no">01 / HARDWARE</span><span class="card-icon">▦</span></div><div class="module-art art-hardware"><div class="chip-art">CPU</div><div class="board-lines"></div><div class="art-label">CORE COMPONENTS</div></div><h3>Hardware Specialist</h3><p>Kenali komponen utama komputer dan bina PC pertama anda.</p><div class="card-meta"><span>◷ 8–12 MIN</span><span>★ 300 XP</span></div><div class="card-bottom"><span class="status" id="status-hardware">AVAILABLE</span><button class="arrow-btn" data-launch="hardware">↗</button></div></article>
+      <article class="module-card" data-module="devices"><div class="card-top"><span class="module-no">02 / DEVICES</span><span class="card-icon">⌨</span></div><div class="module-art art-devices"><div class="device monitor"></div><div class="device keyboard"></div><div class="device mouse"></div><div class="art-label">INPUT / OUTPUT</div></div><h3>Device Expert</h3><p>Bezakan peranti input, output dan kegunaannya.</p><div class="card-meta"><span>◷ 5–8 MIN</span><span>★ 150 XP</span></div><div class="card-bottom"><span class="status" id="status-devices">AVAILABLE</span><button class="arrow-btn" data-launch="devices">↗</button></div></article>
+      <article class="module-card" data-module="software"><div class="card-top"><span class="module-no">03 / SOFTWARE</span><span class="card-icon">▤</span></div><div class="module-art art-software"><div class="window"><b>_</b><b>▣</b><b>×</b><i></i><i></i><i></i></div><div class="art-label">SYSTEM / APPLICATION</div></div><h3>Software Explorer</h3><p>Terokai sistem operasi, aplikasi dan perisian utiliti.</p><div class="card-meta"><span>◷ 5–8 MIN</span><span>★ 150 XP</span></div><div class="card-bottom"><span class="status" id="status-software">AVAILABLE</span><button class="arrow-btn" data-launch="software">↗</button></div></article>
+      <article class="module-card" data-module="storage"><div class="card-top"><span class="module-no">04 / STORAGE</span><span class="card-icon">▱</span></div><div class="module-art art-storage"><div class="drive drive-one">SSD</div><div class="drive drive-two">HDD</div><div class="art-label">DATA STORAGE</div></div><h3>Storage Master</h3><p>Fahami memori, storan dan cara data disimpan.</p><div class="card-meta"><span>◷ 5–8 MIN</span><span>★ 150 XP</span></div><div class="card-bottom"><span class="status" id="status-storage">AVAILABLE</span><button class="arrow-btn" data-launch="storage">↗</button></div></article>
+      <article class="module-card" data-module="maintenance"><div class="card-top"><span class="module-no">05 / MAINTENANCE</span><span class="card-icon">⚙</span></div><div class="module-art art-maintenance"><div class="tool-wrench">⚒</div><div class="diagnostic">SYSTEM<br>DIAGNOSTIC<br><b>READY</b></div><div class="art-label">TROUBLESHOOTING</div></div><h3>Computer Technician</h3><p>Kenal pasti masalah dan pilih tindakan penyelenggaraan.</p><div class="card-meta"><span>◷ 6–10 MIN</span><span>★ 200 XP</span></div><div class="card-bottom"><span class="status" id="status-maintenance">AVAILABLE</span><button class="arrow-btn" data-launch="maintenance">↗</button></div></article>
+    </section>
+
+    <section class="progress-panel" id="profile"><div><div class="eyebrow">YOUR PERFORMANCE</div><h2>EXPLORER <em>PROGRESS</em></h2><p>Setiap misi membawa anda lebih dekat kepada gelaran Computer Expert.</p></div><div class="progress-info"><div class="progress-line"><span id="progressFill"></span></div><div class="progress-label"><b id="progressText">0% COMPLETED</b><span id="progressXp">0 XP EARNED</span></div></div><div class="rank-badge"><div>✦</div><span>CURRENT RANK</span><b id="rankText">CADET</b></div></section>
+    <footer><div class="brand-mini">CE<span>+</span></div><span>COMPUTER EXPLORER © 2026</span><span>LEARN BY EXPLORING.</span></footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modal">
+    <div class="game-modal">
+      <div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">MISSION 01</div><h2 id="modalTitle">BUILD YOUR FIRST COMPUTER</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <div class="game-toolbar"><span id="gameStep">CHALLENGE 1 OF 4</span><span class="timer">◷ <b id="timer">00:00</b></span><span class="xp-pill">✦ <b id="gameXp">0</b> XP</span></div>
+      <div id="gameContent" class="game-content"></div>
+      <div class="modal-foot"><span id="gameHint">Pilih jawapan yang paling tepat.</span><button class="btn btn-primary" id="actionBtn">CHECK ANSWER →</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
