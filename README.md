@@ -19,6 +19,9 @@ Educational Game-Based Learning Platform for Computer Explorer.
 - Misi drag-and-drop pemasangan komponen asas (CPU, RAM, GPU, SSD).
 - Kuiz Input & Output, Software, Storage dan Maintenance.
 - XP, progress, rank dan rekod misi.
+- Achievement Board dengan lima lencana misi dan anugerah utama apabila semua lencana dibuka.
+- Butang Reset Progress untuk memadam XP, rekod misi dan achievement pada browser semasa.
+- Lencana hanya dibuka apabila semua jawapan dalam misi dijawab dengan betul.
 - Responsive layout untuk desktop dan telefon.
 
 ## Nota
@@ -37,6 +40,6 @@ Progress disimpan dalam `localStorage` browser/peranti pengguna. Versi ini belum
 - RAM: ElooKoN, [RAM Module (SDRAM-DDR4).jpg](https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg), CC BY-SA 4.0.
 - GPU: FreeMediaKid!, [EVGA GeForce GTX 1050 Superclocked, front.jpg](https://commons.wikimedia.org/wiki/File:EVGA_GeForce_GTX_1050_Superclocked,_front.jpg), CC BY-SA 4.0.
 - SSD / storage: IrisChronomia, [Assortment solid-state computer-storage mediums.jpg](https://commons.wikimedia.org/wiki/File:Assortment_solid-state_computer-storage_mediums.jpg), CC BY-SA 4.0.
-- Motherboard: Kurt Kaiser, [Computer motherboard 11.jpg](https://commons.wikimedia.org/wiki/File:Computer_motherboard_11.jpg), CC0 1.0.
+- Motherboard: Zugaitz, [Placa base ordenador.jpg](https://commons.wikimedia.org/wiki/File:Placa_base_ordenador.jpg), CC BY-SA 4.0. Pandangan atas (top view); slot CPU, RAM dan PCI dapat dilihat dengan lebih jelas.
 
 Images are used as reference photographs; please retain these credits and license links when redistributing.

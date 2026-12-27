@@ -28,15 +28,40 @@ const modules = {
  ]}
 };
 let state=loadState(), current=null, qIndex=0, score=0, selected=null, placed={}, seconds=0, clock=null, finished=false;
-function loadState(){try{return JSON.parse(localStorage.getItem("ceGameProgress"))||{xp:0,done:[]}}catch(e){return {xp:0,done:[]}}}
+function loadState(){
+ try{const saved=JSON.parse(localStorage.getItem("ceGameProgress"));if(saved&&Array.isArray(saved.done))return {xp:Number(saved.xp)||0,done:[...new Set(saved.done.filter(k=>modules[k]))],achievements:[...new Set((Array.isArray(saved.achievements)?saved.achievements:[]).filter(k=>modules[k]))]};}
+ catch(e){}
+ return {xp:0,done:[],achievements:[]};
+}
 function saveState(){localStorage.setItem("ceGameProgress",JSON.stringify(state));updateProgress()}
 function rank(){return state.xp>=800?"COMPUTER EXPERT":state.xp>=450?"TECHNICIAN":state.xp>=200?"SPECIALIST":"CADET"}
+const achievementInfo={
+ hardware:{icon:"🧩",name:"HARDWARE BUILDER",desc:"Pasang CPU, RAM, GPU dan SSD pada kedudukan yang betul."},
+ devices:{icon:"⌨️",name:"DEVICE IDENTIFIER",desc:"Kenal pasti peranti input dan output."},
+ software:{icon:"💿",name:"SOFTWARE EXPLORER",desc:"Bezakan sistem operasi, aplikasi dan utility software."},
+ storage:{icon:"💾",name:"STORAGE SPECIALIST",desc:"Buktikan pengetahuan tentang RAM, SSD dan storan data."},
+ maintenance:{icon:"🛠️",name:"PC TECHNICIAN",desc:"Selesaikan cabaran troubleshooting dan keselamatan PC."}
+};
+function renderAchievements(){
+ const grid=$("#achievementGrid");if(!grid)return;
+ grid.innerHTML=Object.keys(achievementInfo).map(key=>{const a=achievementInfo[key],unlocked=(state.achievements||[]).includes(key);return `<article class="achievement-card ${unlocked?"unlocked":"locked"}"><div class="achievement-icon">${unlocked?a.icon:"🔒"}</div><div class="achievement-copy"><span>${unlocked?"ACHIEVEMENT UNLOCKED":"NOT YET UNLOCKED"}</span><h3>${a.name}</h3><p>${a.desc}</p></div><b class="achievement-mark">${unlocked?"✓":"LOCKED"}</b></article>`}).join("");
+ const allDone=Object.keys(modules).every(k=>(state.achievements||[]).includes(k));
+ $("#achievementCount").textContent=`${(state.achievements||[]).length} / 5 UNLOCKED`;
+ $("#masterAchievement").classList.toggle("unlocked",allDone);$("#masterAchievement").classList.toggle("locked",!allDone);
+ $("#masterStatus").textContent=allDone?"ACHIEVED ✓":"LOCKED";
+}
 function updateProgress(){
  const done=state.done.length, pct=Math.round(done/5*100);
  $("#heroXp").textContent=state.xp;$("#heroDone").textContent=`${done}/5`;$("#heroRank").textContent=rank();
  $("#progressFill").style.width=pct+"%";$("#progressText").textContent=pct+"% COMPLETED";$("#progressXp").textContent=state.xp+" XP EARNED";$("#rankText").textContent=rank();
  Object.keys(modules).forEach(k=>{const el=$("#status-"+k);if(el){el.textContent=state.done.includes(k)?"COMPLETED ✓":"AVAILABLE";el.classList.toggle("done",state.done.includes(k));}});
+ renderAchievements();
 }
+function resetProgress(){
+ if(!confirm("Reset semua progress? XP, rekod misi dan achievement akan dipadam pada browser ini."))return;
+ state={xp:0,done:[],achievements:[]};localStorage.removeItem("ceGameProgress");updateProgress();toast("Progress telah direset. Anda boleh mula semula!");
+}
+$("#resetProgressBtn")?.addEventListener("click",resetProgress);
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 function openGame(key){
  current=key;qIndex=0;score=0;selected=null;placed={};seconds=0;finished=false;$("#actionBtn").onclick=checkAnswer;
@@ -58,11 +83,11 @@ function renderChallenge(){
 const parts=[
  ["CPU","Processor","cpu","https://upload.wikimedia.org/wikipedia/commons/7/7a/Processor.JPG"],
  ["RAM","Memory","ram","https://upload.wikimedia.org/wikipedia/commons/6/6c/RAM_Module_%28SDRAM-DDR4%29.jpg"],
- ["GPU","Graphics card","gpu","https://upload.wikimedia.org/wikipedia/commons/1/13/EVGA_GeForce_GTX_1050_Superclocked%2C_front.jpg"],
+ ["GPU","Graphics card + cooling fan","gpu","https://upload.wikimedia.org/wikipedia/commons/1/13/EVGA_GeForce_GTX_1050_Superclocked%2C_front.jpg"],
  ["SSD","Storage drive","ssd","https://upload.wikimedia.org/wikipedia/commons/5/51/Assortment_solid-state_computer-storage_mediums.jpg"]
 ];
 function renderBuild(){
- $("#gameContent").innerHTML=`<p class="challenge-intro">Seret foto komponen sebenar dari Component Tray ke slot yang sepadan pada motherboard. Pada telefon, sentuh komponen kemudian sentuh slot sasaran.</p><div class="build-layout"><div class="component-tray"><div class="panel-label">▦ COMPONENT TRAY / DRAG COMPONENTS</div><div class="parts">${parts.map(p=>`<div class="part photo-part" draggable="true" data-part="${p[2]}"><img src="${p[3]}" alt="Foto ${p[1]}" loading="lazy"><div class="part-caption"><strong>${p[0]}</strong><small>${p[1]}</small></div></div>`).join("")}</div><div class="feedback" id="buildFeedback">4 components remaining.</div></div><div class="board-area"><div class="panel-label">▧ MOTHERBOARD / INSTALLATION AREA</div><div class="board board-photo"><img class="motherboard-photo" src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Computer_motherboard_11.jpg" alt="Foto motherboard sebenar" loading="lazy"><div class="board-title">MAINBOARD // MB-01</div>${parts.map(p=>`<div class="slot ${p[2]}" data-slot="${p[2]}"><span>${p[0]}<b>DROP HERE</b></span></div>`).join("")}</div><p class="photo-credit">Foto rujukan: Wikimedia Commons. Imej memerlukan sambungan internet.</p></div></div>`;
+ $("#gameContent").innerHTML=`<p class="challenge-intro">Seret foto komponen sebenar dari Component Tray ke slot yang sepadan pada motherboard. Pada telefon, sentuh komponen kemudian sentuh slot sasaran.</p><div class="build-layout"><div class="component-tray"><div class="panel-label">▦ COMPONENT TRAY / DRAG COMPONENTS</div><div class="parts">${parts.map(p=>`<div class="part photo-part" draggable="true" data-part="${p[2]}"><img src="${p[3]}" alt="Foto ${p[1]}" loading="lazy"><div class="part-caption"><strong>${p[0]}</strong><small>${p[1]}</small></div></div>`).join("")}</div><div class="feedback" id="buildFeedback">4 components remaining.</div><p class="component-note"><b>Nota GPU:</b> Kad grafik biasanya mempunyai kipas atau sistem penyejukan terbina. Kipas menyejukkan GPU ketika beroperasi.</p></div><div class="board-area"><div class="panel-label">▧ MOTHERBOARD / INSTALLATION AREA</div><div class="board board-photo"><img class="motherboard-photo" src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Placa_base_ordenador.jpg" alt="Pandangan atas motherboard Gigabyte GA-8I945GMF; soket CPU, slot RAM dan slot pengembangan kelihatan jelas" loading="lazy"><div class="board-title">MAINBOARD // TOP VIEW</div>${parts.map(p=>`<div class="slot ${p[2]}" data-slot="${p[2]}"><span>${p[0]}<b>${p[2]==="ssd"?"SATA PORT":"DROP HERE"}</b></span></div>`).join("")}</div><p class="photo-credit">Foto: Zugaitz / Wikimedia Commons, CC BY-SA 4.0. SSD dipasang melalui sambungan SATA pada papan ini.</p></div></div>`;
  $$(".part").forEach(el=>{
   el.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",el.dataset.part));
   el.addEventListener("click",()=>{$$(".part").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");selected=el.dataset.part;$("#buildFeedback").textContent=`${el.dataset.part.toUpperCase()} selected — choose its matching slot.`});
@@ -91,8 +116,12 @@ function checkAnswer(){
 function nextQuestion(){if(qIndex<modules[current].questions.length-1){qIndex++;renderChallenge();$("#actionBtn").onclick=checkAnswer}else finishMission()}
 function finishMission(){
  clearInterval(clock);AudioEngine.play("complete");finished=true;const max=current==="hardware"?100:modules[current].questions.length*25;const earned=Math.round((score/max)*modules[current].xp);const already=state.done.includes(current);
- if(!already){state.xp+=earned;state.done.push(current);saveState()}else updateProgress();
- $("#gameStep").textContent="MISSION COMPLETE";$("#gameContent").innerHTML=`<div class="result"><div class="result-icon">✦</div><div class="eyebrow">TRAINING REPORT / ${modules[current].eyebrow.split("/")[0]}</div><h2>${score>=max*.75?"EXCELLENT WORK!":"MISSION COMPLETED"}</h2><p>${score>=max*.75?"Anda menunjukkan penguasaan yang baik. Teruskan ke misi seterusnya.":"Teruskan berlatih untuk meningkatkan penguasaan anda."}</p><div class="result-score">${score} / ${max}</div><p>XP earned: <b style="color:#55d9df">${already?0:earned} XP</b> &nbsp; • &nbsp; Masa: ${$("#timer").textContent}</p><p>${already?"Misi ini telah direkodkan sebelum ini.":"Progress anda disimpan pada peranti ini."}</p></div>`;
+ if(!already){state.xp+=earned;state.done.push(current);}
+ const badgeUnlocked=score===max;
+ if(badgeUnlocked&&!state.achievements.includes(current))state.achievements.push(current);
+ saveState();
+ const allBadges=Object.keys(modules).every(k=>state.achievements.includes(k));
+ $("#gameStep").textContent="MISSION COMPLETE";$("#gameContent").innerHTML=`<div class="result"><div class="result-icon">${badgeUnlocked?"✦":"↻"}</div><div class="eyebrow">TRAINING REPORT / ${modules[current].eyebrow.split("/")[0]}</div><h2>${score>=max*.75?"EXCELLENT WORK!":"MISSION COMPLETED"}</h2><p>${badgeUnlocked?"Perfect! Semua jawapan betul. Achievement misi ini telah dibuka.":"Misi selesai. Untuk membuka achievement, ulang misi dan jawab semua soalan dengan betul."}</p><div class="result-score">${score} / ${max}</div><p>XP earned: <b style="color:#55d9df">${already?0:earned} XP</b> &nbsp; • &nbsp; Masa: ${$("#timer").textContent}</p><p>${already?"Rekod misi anda telah disimpan.":"Progress anda disimpan pada peranti ini."}</p>${badgeUnlocked?`<div class="unlocked-result">🏅 ACHIEVEMENT UNLOCKED: ${achievementInfo[current].name}</div>`:""}${allBadges?`<div class="unlocked-result master-result">🏆 ALL ACHIEVEMENTS UNLOCKED — COMPUTER EXPLORER MASTER!</div>`:""}</div>`;
  $("#gameHint").textContent="Tahniah! Anda telah menamatkan misi.";$("#actionBtn").textContent="BACK TO DASHBOARD";$("#actionBtn").onclick=closeGame;
 }
 $("#actionBtn").onclick=checkAnswer;
