@@ -23,3 +23,11 @@ Educational Game-Based Learning Platform for Computer Explorer.
 
 ## Nota
 Progress disimpan dalam `localStorage` browser/peranti pengguna. Versi ini belum mempunyai akaun pelajar, pangkalan data awan atau leaderboard antara pengguna.
+
+
+## Upgrade: Realistic visuals & audio
+- Hardware build mission now uses real component reference photographs hosted by Wikimedia Commons.
+- Audio is generated locally in the browser using Web Audio: ambient background music and interaction, correct, incorrect and mission-complete sound effects.
+- Use the AUDIO toggle to enable sound after interacting with the page; adjust BGM and SFX volume separately.
+- An internet connection is required to load the Wikimedia Commons reference photos.
+- Image references: Wikimedia Commons files `CPU parts.jpg`, `Parts inside CPU.jpg`, `PC Komponenten.jpg`, `Motherboard, RAM and disk.jpg`, and `Computer motherboard 11.jpg`. Please retain the Wikimedia Commons attribution/license information when redistributing.

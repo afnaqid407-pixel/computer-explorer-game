@@ -12,3 +12,24 @@ footer{border-top:1px solid #1c2b3e;padding:25px 0 32px;display:flex;align-items
 .quiz-question{font-family:'Barlow Condensed';font-size:26px;margin:10px 0 20px}.answer-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer-option{padding:15px;text-align:left;background:#12243a;border:1px solid #2b435b;color:#c6d6e4;font-size:11px}.answer-option:hover,.answer-option.chosen{border-color:var(--cyan);background:#15374a}.answer-option.correct{border-color:var(--green);background:#12382f}.answer-option.wrong{border-color:#d97970;background:#3b2025}.explanation{font-size:11px;line-height:1.7;color:#9ab0c3;margin-top:15px;min-height:22px}.modal-foot{border-top:1px solid #22364b;padding:16px 27px;display:flex;justify-content:space-between;align-items:center;color:#8096aa;font-size:10px}.modal-foot .btn{padding:12px 18px}.result{text-align:center;padding:22px}.result-icon{width:75px;height:75px;margin:auto;border-radius:50%;display:grid;place-items:center;border:1px solid #4ac9d6;color:#65e0df;font-size:35px;box-shadow:0 0 30px #2ac5d633}.result h2{font-family:'Barlow Condensed';font-size:38px;margin:15px 0 5px}.result p{color:#91a6ba;font-size:12px}.result-score{font-family:'Barlow Condensed';font-size:42px;color:var(--cyan);margin:15px}.toast{position:fixed;bottom:25px;right:25px;padding:13px 18px;background:#123b35;border:1px solid #3cba8c;color:#c7ffe8;font-size:11px;z-index:40;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:850px){.topbar{padding:0 4%;gap:15px}.topnav{gap:13px}.topnav a{font-size:10px}.hero{grid-template-columns:1fr;padding-top:45px}.hero-visual{height:300px}.module-grid{grid-template-columns:repeat(2,1fr)}.progress-panel{grid-template-columns:1fr 1fr}.rank-badge{display:none}}
 @media(max-width:560px){.topbar{height:66px}.topnav{display:none}.player-chip{margin-left:auto}.hero{padding:40px 0 20px}.hero-stats{gap:25px}.hero-stats b{font-size:23px}.hero-visual{height:270px}.section-heading{align-items:start;gap:10px}.section-side{font-size:7px;margin-top:15px}.module-grid{grid-template-columns:1fr}.module-card{min-height:310px}.progress-panel{grid-template-columns:1fr;padding:20px}.build-layout{grid-template-columns:1fr}.answer-list{grid-template-columns:1fr}.game-modal{max-height:96vh}.game-toolbar{gap:12px;padding:11px 15px;font-size:8px}.modal-head,.game-content,.modal-foot{padding-left:16px;padding-right:16px}.modal-foot{gap:12px}.modal-foot>span{max-width:45%}.slot.cpu{left:25%}.slot.ram{left:55%}.slot.gpu{left:12%;width:48%}}
+
+/* Real-photo component tray and accessible audio controls */
+.audio-controls{display:flex;align-items:center;gap:10px;margin-left:auto}
+.audio-toggle{border:1px solid #31516b;background:#10243a;color:#bdeeff;border-radius:5px;padding:9px 11px;font-size:9px;font-weight:800;letter-spacing:.7px}
+.audio-toggle.audio-on{border-color:#4be0e1;color:#4be0e1;box-shadow:0 0 15px #4be0e133}
+.volume-control{display:flex;align-items:center;gap:5px;color:#8fa7bf;font-size:8px;letter-spacing:.8px}
+.volume-control input{width:58px;accent-color:#4be0e1}
+.photo-part{padding:7px!important;display:flex;flex-direction:column;gap:7px;min-width:0;overflow:hidden}
+.photo-part img{width:100%;height:92px;object-fit:cover;border-radius:4px;background:#07111d;border:1px solid #29445c}
+.part-caption{display:flex;flex-direction:column;gap:3px;text-align:left}
+.part-caption strong{font-size:12px;color:#eaf2fb}
+.part-caption small{font-size:9px;color:#91a2b8}
+.board-photo{background:#081522;overflow:hidden;position:relative;min-height:360px}
+.motherboard-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;filter:saturate(.8) contrast(1.12)}
+.board-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#06111ccc,#09223c99);pointer-events:none}
+.board-photo .board-title,.board-photo .slot{z-index:1}
+.photo-credit{font-size:9px;color:#748ba3;margin:8px 0 0}
+@media(max-width:900px){.audio-controls{gap:6px}.volume-control{display:none}.photo-part img{height:75px}}
+@media(max-width:600px){.audio-controls{margin-left:0}.topbar{gap:10px}.photo-part img{height:65px}}
+
+.parts:has(.photo-part){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-part{min-height:130px}

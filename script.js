@@ -54,9 +54,9 @@ function renderChallenge(){
  $$(".answer-option").forEach(b=>b.addEventListener("click",()=>{$$(".answer-option").forEach(x=>x.classList.remove("chosen"));b.classList.add("chosen");selected=Number(b.dataset.answer)}));
  $("#actionBtn").textContent=qIndex===m.questions.length-1?"FINISH MISSION →":"CHECK ANSWER →";$("#actionBtn").onclick=checkAnswer;
 }
-const parts=[["CPU","Processor","cpu"],["RAM","Memory","ram"],["GPU","Graphics card","gpu"],["SSD","Storage drive","ssd"]];
+const parts=[["CPU","Processor","cpu","https://commons.wikimedia.org/wiki/Special:FilePath/CPU_parts.jpg"],["RAM","Memory","ram","https://commons.wikimedia.org/wiki/Special:FilePath/Parts_inside_CPU.jpg"],["GPU","Graphics card","gpu","https://commons.wikimedia.org/wiki/Special:FilePath/PC_Komponenten.jpg"],["SSD","Storage drive","ssd","https://commons.wikimedia.org/wiki/Special:FilePath/Motherboard,_RAM_and_disk.jpg"]];
 function renderBuild(){
- $("#gameContent").innerHTML=`<p class="challenge-intro">Seret komponen dari Component Tray ke slot yang sepadan pada motherboard. Pada telefon, sentuh komponen kemudian sentuh slot sasaran.</p><div class="build-layout"><div class="component-tray"><div class="panel-label">▦ COMPONENT TRAY / DRAG COMPONENTS</div><div class="parts">${parts.map(p=>`<div class="part" draggable="true" data-part="${p[2]}"><strong>${p[0]}</strong><small>${p[1]}</small></div>`).join("")}</div><div class="feedback" id="buildFeedback">4 components remaining.</div></div><div class="board-area"><div class="panel-label">▧ MOTHERBOARD / INSTALLATION AREA</div><div class="board"><div class="board-title">MAINBOARD // MB-01</div>${parts.map(p=>`<div class="slot ${p[2]}" data-slot="${p[2]}"><span>${p[0]}<b>DROP HERE</b></span></div>`).join("")}</div></div></div>`;
+ $("#gameContent").innerHTML=`<p class="challenge-intro">Seret foto komponen sebenar dari Component Tray ke slot yang sepadan pada motherboard. Pada telefon, sentuh komponen kemudian sentuh slot sasaran.</p><div class="build-layout"><div class="component-tray"><div class="panel-label">▦ COMPONENT TRAY / DRAG COMPONENTS</div><div class="parts">${parts.map(p=>`<div class="part photo-part" draggable="true" data-part="${p[2]}"><img src="${p[3]}" alt="Foto ${p[1]}" loading="lazy"><div class="part-caption"><strong>${p[0]}</strong><small>${p[1]}</small></div></div>`).join("")}</div><div class="feedback" id="buildFeedback">4 components remaining.</div></div><div class="board-area"><div class="panel-label">▧ MOTHERBOARD / INSTALLATION AREA</div><div class="board board-photo"><img class="motherboard-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Computer_motherboard_11.jpg" alt="Foto motherboard sebenar" loading="lazy"><div class="board-title">MAINBOARD // MB-01</div>${parts.map(p=>`<div class="slot ${p[2]}" data-slot="${p[2]}"><span>${p[0]}<b>DROP HERE</b></span></div>`).join("")}</div><p class="photo-credit">Foto rujukan: Wikimedia Commons. Imej memerlukan sambungan internet.</p></div></div>`;
  $$(".part").forEach(el=>{
   el.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",el.dataset.part));
   el.addEventListener("click",()=>{$$(".part").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");selected=el.dataset.part;$("#buildFeedback").textContent=`${el.dataset.part.toUpperCase()} selected — choose its matching slot.`});
@@ -69,22 +69,22 @@ function renderBuild(){
 }
 function placePart(part,slot){
  if(!part)return;
- if(part===slot){placed[part]=true;const target=document.querySelector(`[data-slot="${slot}"]`);target.classList.add("placed");target.innerHTML=`<span>✓ ${part.toUpperCase()}<b>INSTALLED</b></span>`;const source=document.querySelector(`[data-part="${part}"]`);source.classList.add("selected");source.style.opacity=".35";source.draggable=false;source.style.pointerEvents="none";score+=25;$("#gameXp").textContent=score;$("#buildFeedback").textContent=`Correct! ${part.toUpperCase()} installed successfully.`;$("#buildFeedback").className="feedback good";if(Object.keys(placed).length===4)$("#buildFeedback").textContent="All components installed. Excellent work!";}
- else{$("#buildFeedback").textContent="Not quite. Check the component and slot labels, then try again." ;$("#buildFeedback").className="feedback bad"}
+ if(part===slot){AudioEngine.play("correct");placed[part]=true;const target=document.querySelector(`[data-slot="${slot}"]`);target.classList.add("placed");target.innerHTML=`<span>✓ ${part.toUpperCase()}<b>INSTALLED</b></span>`;const source=document.querySelector(`[data-part="${part}"]`);source.classList.add("selected");source.style.opacity=".35";source.draggable=false;source.style.pointerEvents="none";score+=25;$("#gameXp").textContent=score;$("#buildFeedback").textContent=`Correct! ${part.toUpperCase()} installed successfully.`;$("#buildFeedback").className="feedback good";if(Object.keys(placed).length===4)$("#buildFeedback").textContent="All components installed. Excellent work!";}
+ else{AudioEngine.play("wrong");$("#buildFeedback").textContent="Not quite. Check the component and slot labels, then try again." ;$("#buildFeedback").className="feedback bad"}
 }
 function checkAnswer(){
  if(current==="hardware"){if(Object.keys(placed).length<4){toast("Pasang semua 4 komponen dahulu.");return}finishMission();return}
  if(selected===null){toast("Pilih satu jawapan dahulu.");return}
  const q=modules[current].questions[qIndex],correct=selected===q[2];
  $$(".answer-option").forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct");else if(i===selected&&!correct)b.classList.add("wrong")});
- if(correct)score+=25;
+ if(correct){score+=25;AudioEngine.play("correct")}else{AudioEngine.play("wrong")}
  $("#gameXp").textContent=score;$("#explanation").textContent=(correct?"BETUL! ":"BELUM TEPAT. ")+q[3];
  $("#actionBtn").textContent=qIndex===modules[current].questions.length-1?"VIEW RESULTS →":"NEXT QUESTION →";
  $("#actionBtn").onclick=nextQuestion;
 }
 function nextQuestion(){if(qIndex<modules[current].questions.length-1){qIndex++;renderChallenge();$("#actionBtn").onclick=checkAnswer}else finishMission()}
 function finishMission(){
- clearInterval(clock);finished=true;const max=current==="hardware"?100:modules[current].questions.length*25;const earned=Math.round((score/max)*modules[current].xp);const already=state.done.includes(current);
+ clearInterval(clock);AudioEngine.play("complete");finished=true;const max=current==="hardware"?100:modules[current].questions.length*25;const earned=Math.round((score/max)*modules[current].xp);const already=state.done.includes(current);
  if(!already){state.xp+=earned;state.done.push(current);saveState()}else updateProgress();
  $("#gameStep").textContent="MISSION COMPLETE";$("#gameContent").innerHTML=`<div class="result"><div class="result-icon">✦</div><div class="eyebrow">TRAINING REPORT / ${modules[current].eyebrow.split("/")[0]}</div><h2>${score>=max*.75?"EXCELLENT WORK!":"MISSION COMPLETED"}</h2><p>${score>=max*.75?"Anda menunjukkan penguasaan yang baik. Teruskan ke misi seterusnya.":"Teruskan berlatih untuk meningkatkan penguasaan anda."}</p><div class="result-score">${score} / ${max}</div><p>XP earned: <b style="color:#55d9df">${already?0:earned} XP</b> &nbsp; • &nbsp; Masa: ${$("#timer").textContent}</p><p>${already?"Misi ini telah direkodkan sebelum ini.":"Progress anda disimpan pada peranti ini."}</p></div>`;
  $("#gameHint").textContent="Tahniah! Anda telah menamatkan misi.";$("#actionBtn").textContent="BACK TO DASHBOARD";$("#actionBtn").onclick=closeGame;
@@ -95,4 +95,22 @@ $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeGame()});
 $$("[data-launch]").forEach(b=>b.addEventListener("click",()=>openGame(b.dataset.launch)));
 $("#continueBtn").addEventListener("click",()=>{const next=Object.keys(modules).find(k=>!state.done.includes(k))||"hardware";openGame(next)});
 $("#howBtn").addEventListener("click",()=>{alert("CARA BERMAIN\\n\\n1. Pilih salah satu Training Module.\\n2. Baca arahan dan selesaikan cabaran.\\n3. Dapatkan XP dengan jawapan yang betul.\\n4. Progress disimpan pada browser/peranti ini.\\n\\nNota: Progress demo disimpan menggunakan local storage.");});
+
+// Audio engine: synthesized locally with Web Audio API.
+const AudioEngine=(()=>{
+ let ctx=null,bgmGain=null,sfxGain=null,musicTimer=null,enabled=false,note=0;
+ const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
+ function init(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();const master=ctx.createGain();bgmGain=ctx.createGain();sfxGain=ctx.createGain();bgmGain.connect(master);sfxGain.connect(master);master.connect(ctx.destination);}
+ function tone(freq,duration,type="sine",volume=.15,when=0){if(!ctx||!enabled)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+when;o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.001,volume),t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(sfxGain);o.start(t);o.stop(t+duration+.04);}
+ function startMusic(){if(musicTimer)return;musicTimer=setInterval(()=>{if(!enabled)return;const f=melody[note++%melody.length],o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=f/2;g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.linearRampToValueAtTime(.035,ctx.currentTime+.18);g.gain.linearRampToValueAtTime(.0001,ctx.currentTime+1.15);o.connect(g);g.connect(bgmGain);o.start();o.stop(ctx.currentTime+1.2);},1200);}
+ function setVolumes(){if(!ctx)return;bgmGain.gain.value=Number(document.querySelector("#bgmVolume")?.value||22)/100*.32;sfxGain.gain.value=Number(document.querySelector("#sfxVolume")?.value||65)/100;}
+ async function toggle(){init();if(!ctx)return;enabled=!enabled;if(enabled){await ctx.resume();setVolumes();startMusic();play("on");}const b=document.querySelector("#audioToggle");b.textContent=enabled?"♫ AUDIO: ON":"♫ AUDIO: OFF";b.setAttribute("aria-pressed",String(enabled));b.classList.toggle("audio-on",enabled);}
+ function play(k){if(!enabled||!ctx)return;if(k==="correct"){tone(660,.13,"sine",.22);tone(880,.2,"sine",.18,.12);}else if(k==="wrong"){tone(190,.22,"sawtooth",.13);tone(145,.25,"sawtooth",.1,.12);}else if(k==="click")tone(520,.045,"square",.055);else if(k==="complete")[523,659,784,1046].forEach((f,i)=>tone(f,.28,"sine",.16,i*.13));else if(k==="on"){tone(440,.09,"sine",.08);tone(660,.12,"sine",.08,.1);}}
+ document.addEventListener("click",e=>{if(e.target.closest("button")&&e.target.id!=="audioToggle")play("click");});
+ return {toggle,play,setVolumes};
+})();
+document.querySelector("#audioToggle")?.addEventListener("click",AudioEngine.toggle);
+document.querySelector("#bgmVolume")?.addEventListener("input",AudioEngine.setVolumes);
+document.querySelector("#sfxVolume")?.addEventListener("input",AudioEngine.setVolumes);
+
 updateProgress();
